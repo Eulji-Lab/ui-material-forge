@@ -4,13 +4,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>UI Material Forge · Eulji Lab</title>
 <link rel="stylesheet" href="style.css">
-<header id="bench"><div>
-<a class="brand" href="#bench"><svg width="34" height="34" viewBox="0 0 32 32" fill="#ffcb79"><path d="M1 9 16 1 31 9 16 17Z"/><path d="m1 16 4-2 11 6 11-6 4 2-15 8Z" opacity=".8"/><path d="m1 23 4-2 11 6 11-6 4 2-15 8Z" opacity=".55"/></svg>Eulji Lab</a>
-<nav><a href="#bench" data-ko="작업대">Workbench</a><a href="#atlas" data-ko="아틀라스">Atlas</a><a href="#examples" data-ko="사례">Examples</a><a href="curve/" id="curve" data-ko="곡선 실험 ↗">Curve lab ↗</a></nav>
+<header><div>
+<a class="brand" href="#workflow"><svg width="34" height="34" viewBox="0 0 32 32" fill="#ffcb79"><path d="M1 9 16 1 31 9 16 17Z"/><path d="m1 16 4-2 11 6 11-6 4 2-15 8Z" opacity=".8"/><path d="m1 23 4-2 11 6 11-6 4 2-15 8Z" opacity=".55"/></svg>Eulji Lab</a>
+<nav><a href="#workflow" data-ko="시안 비교">Compare</a><a data-tide href="tide/" data-ko="다섯 화면">Five screens</a><a href="#bench" data-ko="작업대">Workbench</a><a href="#atlas" data-ko="아틀라스">Atlas</a><a href="curve/" id="curve" data-ko="곡선 실험 ↗">Curve lab ↗</a></nav>
 <a id="lang" href="?lang=ko">한국어</a><a class="github" href="https://github.com/Eulji-Lab/ui-material-forge">GitHub ↗</a>
 </div></header>
 <main>
-<div class="heading"><h1>UI Material Forge</h1><b>BETA</b><a class="get" href="ui-material-forge.zip" download data-ko="↓ 스킬 다운로드">↓ Download skill</a></div>
+<section id="workflow">
+<div class="heading"><h1>UI Material Forge</h1><b>BETA</b><a class="get" href="forge-skills.zip" download data-ko="↓ 스킬 2종">↓ Both skills</a></div>
+<h2 data-ko="AI 시안의 완성도를 게임 속에서도 그대로.">Keep the art you loved in the AI mockup.</h2>
+<p data-ko="한 장의 시안을 기준으로 프레임과 버튼, 아이콘을 다시 쓸 수 있게 만듭니다. 실제 상점에서 물건을 고르고, 같은 부품으로 만든 다섯 화면을 확인하세요.">Rebuild it with reusable frames, buttons and icons. Try the working shop, then use the same art across five screens.</p>
+<div id="comparison">
+<div><div class="row"><strong data-ko="AI가 그린 시안">AI concept</strong><a href="tide/concept.png" data-ko="원본 ↗">Original ↗</a></div><img width="1344" height="756" src="tide/concept.png" alt="Tideglass · AI concept"></div>
+<div><div class="row"><strong><i></i><span data-ko="아틀라스로 조립한 상점">Live shop from the atlas</span></strong><button id="undoMarket" data-ko="↺ 초기화">↺ Reset</button></div>
+<div id="market">
+<canvas width="1760" height="990" id="painting"></canvas>
+<button class="pick"></button><button class="pick"></button><button class="pick"></button><button id="purchase"></button>
+</div></div></div>
+<div class="marketBar"><button id="expandMarket" aria-pressed="false" data-ko="확대 비교">Enlarge</button><output id="marketState" aria-live="polite"></output><a class="launch" data-tide href="tide/" data-ko="다섯 화면 함께 편집하기 →">Edit all five screens →</a></div>
+<details id="process"><summary data-ko="시안에서 조립까지 · 부품 원화와 최적화 결과 보기">How it was built · View the art sheet and packing results</summary>
+<p data-ko="시안과 부품 원화는 같은 디자인 방향으로 따로 생성했습니다. 시안에서 가려진 부분을 자동으로 복원한 사례는 아닙니다. 배경과 장식, 글자 모양의 차이도 비교해 보세요.">The concept and the clean parts sheet were generated separately from a shared art direction. Hidden pixels were not recovered from the mockup. Compare the different scenery, ornament and lettering.</p>
+<div class="steps"><a href="tide/kit/source.png"><img src="tide/kit/source.png" alt="Source sheet"><span data-ko="생성한 부품 원화 ↗">Generated parts ↗</span></a>
+<a href="tide/kit/atlas.png"><img src="tide/kit/atlas.png" alt="Tideglass atlas"><span data-ko="조립에 쓴 아틀라스 ↗">Packed atlas ↗</span></a>
+<div><h3 data-ko="원화 6종, 공용 재질 2종">6 parts, 2 editable surfaces</h3>
+<p data-ko="고정 장식의 경계는 직접 지정했습니다. 빌드가 3개 배율에서 오차를 검사해 패널과 버튼의 가운데 부분을 줄였습니다. 기본 아틀라스는 RGBA8 기준 43.9% 작아졌고, 재질에는 별도 751,512바이트가 듭니다.">We marked the fixed borders. The builder tested three scales before trimming the panel and button centers. Base atlas RGBA8 size fell 43.9%. The optional material texture adds 751,512 bytes.</p>
+<a href="tide/kit/report.json" data-ko="측정 결과 ↗">Build report ↗</a> · <a href="ui-forge-art-direction.zip" download data-ko="시안 생성 스킬 ↓">Art direction skill ↓</a></div></div></details>
+</section>
+<div class="heading" id="bench"><h2 data-ko="달빛 우편열차 · 부품 작업대">Moonrail · Sprite workbench</h2><a class="get" href="ui-material-forge.zip" download data-ko="↓ 조립 스킬">↓ Forge skill</a></div>
+
 <div class="editor">
 <article>
 <div class="scene">
@@ -50,6 +71,7 @@
 <script src="moonrail/assets/atlas.js"></script>
 <script src="moonrail/assets/materials.js"></script>
 <script src="moonrail/assets/material_runtime.js"></script>
-<script src="app.js"></script>
+<script src="tide/kit/atlas.js"></script><script src="market.js"></script><script src="app.js"></script>
 </html>
+
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tideglass · UI Material Forge</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<header>
+  <a id="home" href="../">← UI Material Forge</a>
+  <a id="workflow" href="../#workflow" data-ko="제작 과정">Workflow</a><a href="#kit" data-ko="원화와 아틀라스">Art & atlas</a>
+  <a href="?lang=ko" id="lang">한국어</a>
+  <a href="https://github.com/Eulji-Lab/ui-material-forge">GitHub ↗</a>
+</header>
+<main>
+<div class="lead">
+  <h1>Tideglass</h1>
+  <p data-ko="한 키트로 만든 다섯 화면입니다. 버튼 너비나 표면 색상을 바꿔 모든 화면에 적용해 보세요.">Five screens share one kit. Change a button width or surface color to update them all.</p>
+</div>
+<section class="workspace">
+  <aside>
+    <div class="row"><h2 data-ko="공용 부품 편집">Shared parts</h2><button id="more" aria-expanded="false" data-ko="더 보기">More</button><button id="reset" data-ko="↺ 초기화">↺ Reset</button></div>
+    <label><span data-ko="버튼 너비">Button width</span><output id="bw"></output><input id="buttons" type="range" min="55" max="94" value="81"></label>
+    <label class="extra"><span data-ko="패널 너비">Panel width</span><output id="pw"></output><input id="panels" type="range" min="87" max="100" value="100"></label>
+    <div id="materials">
+      <div class="row"><strong data-ko="표면 색상">Surface</strong><output id="tone"></output></div>
+      <div id="colors"></div>
+      <label class="extra"><span data-ko="질감 강도">Texture strength</span><output id="tex"></output><input id="grain" type="range" min="0" max="100" value="0"></label>
+    </div>
+    <label id="check"><input type="checkbox" id="guide"><span data-ko="3·9 슬라이스 분할선">3- & 9-slice guides</span></label>
+    <label id="edit"><span data-ko="버튼 문구">Button text</span><select id="target" aria-label="Screen"></select><input id="word" type="text" maxlength="24" aria-label="Button text"></label>
+    <small id="status" role="status"></small>
+  </aside>
+  <div id="game">
+    <div class="stage" id="first"></div>
+    <div class="bar"><span id="balance"></span><span role="status" id="notice"></span><button id="restart" data-ko="게임 초기화">Restart demo</button></div>
+    <div class="stage" id="rest"></div>
+  </div>
+</section>
+<section id="kit">
+  <h2 data-ko="원화에서 게임 화면까지">From source art to game UI</h2>
+  <p data-ko="AI로 생성한 원화에서 부품을 분리하고, 사람이 늘릴 경계를 정했습니다. 빌드 과정에서 중앙 축소 후보를 비교하고 아틀라스에 패킹합니다. 이미지를 선택해 원본 크기로 확인하세요.">The parts came from AI-generated art. We chose the slice boundaries, then Forge tested smaller centers and packed the atlas. Open an image to inspect the pixels.</p>
+  <div class="assets">
+    <a href="kit/source.png"><img src="kit/source.png" alt="Source"><strong data-ko="원본 시트 ↗">Source sheet ↗</strong></a>
+    <a href="kit/atlas.png"><img src="kit/atlas.png" alt="Atlas"><strong data-ko="최적화 아틀라스 ↗">Packed atlas ↗</strong></a>
+    <div class="result"><h3 data-ko="빌드 결과">Build results</h3><div id="results"></div><a href="kit/recipe.json" data-ko="조립 명세 ↗">Recipe ↗</a> &nbsp; <a href="kit/report.json" data-ko="검사 보고서 ↗">Report ↗</a></div>
+  </div>
+  <p data-ko="기본 텍스처의 RGBA8 용량을 비교합니다. 재질 마스크와 배경은 별도이며, GPU 속도나 드로우콜을 측정한 값은 아닙니다.">RGBA8 sizes compare base textures only. Material masks and scenery are separate. These numbers do not measure GPU speed or draw calls.</p>
+</section>
+<footer>Eulji Lab · Tideglass <a href="#home" data-ko="위로 ↑">Back to top ↑</a></footer>
+</main>
+<script src="kit/atlas.js"></script>
+<script src="kit/materials.js"></script>
+<script src="../moonrail/assets/material_runtime.js"></script>
+<script src="app.js"></script>
+</html>
+

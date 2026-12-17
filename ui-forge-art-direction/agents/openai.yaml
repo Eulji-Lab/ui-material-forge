@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Forge Art Direction"
+  short_description: "Design game UI for slicing and material changes"
+  default_prompt: "Use $ui-forge-art-direction to plan a game UI concept and matching reusable art for two screens."

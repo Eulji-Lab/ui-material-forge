@@ -34,3 +34,13 @@ observe는 투명 또는 균일한 가장자리에서 배경을 추정하고 빈
 reference.png와 추가 화면 PNG는 배경 합성본, replay 폴더는 투명 레이어다. comparison.json의 채널 오차, 부품 사용처와 원본을 함께 검토한다. report.json은 기본 패킹 기록이다. bundle/trial.png와 trial.json을 한 세트로 보관한다. storage가 있으면 잘린 여백과 중복 별칭을 포함하므로 replay 방식으로 복원한다. 기본 배치보다 유리하고 재생 검사를 통과한 경우에만 최적화본을 선택한다.
 
 1·1.5·2배 재조립과 --chrome의 WebGL 전후 비교는 서로 다른 검사다. Chrome 비교는 같은 장면의 패킹 변경 영향을 확인한다. 실제 게임의 글꼴·입력·마스크·성능은 통합한 뒤 따로 측정한다. 결과의 approved는 자동으로 true가 되지 않는다.
+
+## 재사용 판정
+
+두 화면 이상에서 크기가 달라지는 3슬라이스와 9슬라이스에 재질도 필요한 경우, 빌드 후 실제 부품 ID로 다음 검사를 실행한다.
+
+~~~sh
+python scripts/verify_reuse.py trial-run --three button --nine panel --chrome
+~~~
+
+--chrome은 해당 빌드에서 기록한 Chrome 검사와 재질 해시가 필요하다. --require-compact는 중앙 저장 폭 축소까지 채택해야 하는 실험에만 사용한다. 자동 통과는 시안과 견줄 만한 시각 완성도나 실제 게임 입력에 대한 승인이 아니다.

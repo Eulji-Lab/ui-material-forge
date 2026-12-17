@@ -9,7 +9,7 @@ if(ko){
 }
 function nav(){
   $('#lang').href=(ko?'?':'?lang=ko')+location.hash;
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===(location.hash||'#bench')));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===(location.hash||'#workflow')));
 }
 nav(); addEventListener('hashchange',nav);
 const sheet=new Image(), art=$('#art'), W=$('#width'), H=$('#height'), I=$('#intensity');
@@ -113,13 +113,13 @@ async function init(){
     c.width=w;c.height=h;c.getContext('2d').drawImage(sheet,x,y,w,h,0,0,w,h);b.append(c);
   }
   for(const [name,[x,y,w,h]] of Object.entries(atlas.rects)){
-    const b=button('#map',titles[name]||name,()=>{select(name);location.hash='bench'});
+    const b=button('#map',titles[name]||name,()=>{select(name);location.hash='bench';document.getElementById("bench").scrollIntoView()});
     b.dataset.part=name;
     b.style.cssText='left:'+100*x/sheet.width+'%;top:'+100*y/sheet.height+'%;width:'+100*w/sheet.width+'%;height:'+100*h/sheet.height+'%';
   }
   select('red'); await document.fonts.load('bold 36px Moon');paint();
   new ResizeObserver(fit).observe($('.space'));
-  if(location.hash==='#examples'||location.hash==='#atlas')$(location.hash).scrollIntoView();
+  if(location.hash==='#examples'||location.hash==='#atlas'||location.hash==='#bench')$(location.hash).scrollIntoView();
 }
 $('#controls').oninput=paint;
 $('#guide').onclick=e=>{guides=!guides;e.currentTarget.setAttribute('aria-pressed',guides);paint()};
@@ -154,4 +154,6 @@ function show(n){
 }
 examples.forEach(([name],i)=>button('#tabs',!i&&ko?'달빛 우편열차':name,()=>show(i),true));
 show(0);init();
+
+
 

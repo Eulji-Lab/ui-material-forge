@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "source": "baseline.png",
+  "sha256": "40b9ecacc5157c61b1c47856426bce847c75382f6d2bb484b7994fdb7dd7e021",
+  "background": [
+    8,
+    24,
+    45,
+    255
+  ],
+  "tolerance": 12,
+  "parts": {
+    "panel": {
+      "file": "panel.png",
+      "sha256": "f33dcc9ae9eba6e10fb90f0b5e36d5d3ee0817eb89f138a709477d290e44dbd6",
+      "insets": [
+        155,
+        135,
+        155,
+        135
+      ]
+    },
+    "button": {
+      "file": "button.png",
+      "sha256": "1a738bd1233038640090be7853d30623916a8be0941b7af204a1e9aacba79804",
+      "insets": [
+        147,
+        0,
+        147,
+        0
+      ]
+    },
+    "slot": {
+      "file": "slot.png",
+      "sha256": "a5717779a608b38aeaf3e3a4416a39c6dcb25ae2a1867afa8cc0e527519c270f",
+      "insets": null
+    },
+    "pearl": {
+      "file": "pearl.png",
+      "sha256": "d19a5d2ba4b7650d45ee60c399c4695ceff46cf0b762c7bfe7e469310e6b6b4e",
+      "insets": null
+    },
+    "shell": {
+      "file": "shell.png",
+      "sha256": "68713cd4d79c1818856dc6f2611b64e51a7c1918c26c12e3ea9dd919c7a8df46",
+      "insets": null
+    },
+    "compass": {
+      "file": "compass.png",
+      "sha256": "02f5075d1a7b5fa46803e1bfac77db2b78ebf3e5ca543dc1df04ae58304c7cef",
+      "insets": null
+    }
+  },
+  "scenes": {
+    "reference": {
+      "size": [
+        1152,
+        864
+      ],
+      "bindings": [],
+      "nodes": [
+        {
+          "id": "n0",
+          "family": "panel",
+          "z": 0,
+          "rect": [
+            88,
+            46,
+            976,
+            340
+          ]
+        },
+        {
+          "id": "n1",
+          "family": "button",
+          "z": 1,
+          "rect": [
+            91,
+            429,
+            745,
+            141
+          ]
+        },
+        {
+          "id": "n2",
+          "family": "slot",
+          "z": 2,
+          "rect": [
+            892,
+            420,
+            159,
+            159
+          ]
+        },
+        {
+          "id": "n3",
+          "family": "pearl",
+          "z": 3,
+          "rect": [
+            141,
+            617,
+            195,
+            204
+          ]
+        },
+        {
+          "id": "n4",
+          "family": "shell",
+          "z": 4,
+          "rect": [
+            483,
+            617,
+            187,
+            204
+          ]
+        },
+        {
+          "id": "n5",
+          "family": "compass",
+          "z": 5,
+          "rect": [
+            821,
+            615,
+            184,
+            207
+          ]
+        }
+      ]
+    },
+    "detail": {
+      "size": [
+        836,
+        594
+      ],
+      "bindings": [],
+      "nodes": [
+        {
+          "id": "n0",
+          "family": "panel",
+          "z": 0,
+          "rect": [
+            28,
+            28,
+            780,
+            538
+          ]
+        },
+        {
+          "id": "n1",
+          "family": "slot",
+          "z": 1,
+          "rect": [
+            105,
+            136,
+            186,
+            186
+          ]
+        },
+        {
+          "id": "n2",
+          "family": "pearl",
+          "z": 2,
+          "rect": [
+            132,
+            160,
+            132,
+            139
+          ]
+        },
+        {
+          "id": "n3",
+          "family": "slot",
+          "z": 3,
+          "rect": [
+            325,
+            136,
+            186,
+            186
+          ]
+        },
+        {
+          "id": "n4",
+          "family": "shell",
+          "z": 4,
+          "rect": [
+            352,
+            160,
+            132,
+            139
+          ]
+        },
+        {
+          "id": "n5",
+          "family": "slot",
+          "z": 5,
+          "rect": [
+            545,
+            136,
+            186,
+            186
+          ]
+        },
+        {
+          "id": "n6",
+          "family": "compass",
+          "z": 6,
+          "rect": [
+            572,
+            160,
+            132,
+            139
+          ]
+        },
+        {
+          "id": "n7",
+          "family": "button",
+          "z": 7,
+          "rect": [
+            158,
+            365,
+            520,
+            132
+          ]
+        }
+      ]
+    }
+  }
+}

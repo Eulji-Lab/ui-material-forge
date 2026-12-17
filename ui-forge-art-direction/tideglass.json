@@ -1,0 +1,48 @@
+{
+  "title": "Tideglass",
+  "style": "Original marine fantasy RPG. Luxurious painterly volume, sharply inked cel-shaded shadows, enamel highlights, light from upper left, antique sculpted gold, midnight navy, luminous turquoise, pearly cream shells and art nouveau wave scrolls.",
+  "screens": {
+    "market": "Landscape 16:9 enchanted harbor market. Compare three relic offers in a single row with one clearly selected offer, a visible price and one primary purchase action. Reserve the left side for the magical seascape and subject, cluster a legible single shop panel on the right.",
+    "inventory": "Landscape 16:9 diver's inventory at the same harbor. Browse a dense grid, inspect a selected relic, then equip it. Show equipped and locked states with different silhouettes."
+  },
+  "parts": [
+    {
+      "id": "panel",
+      "kind": "nine",
+      "design": "Opaque filled midnight blue rectangular panel, smooth subtle gradient, double polished gold rails, pearl gold curling sea foam only on four corner caps.",
+      "uses": {"market": [780, 538], "inventory": [640, 620]},
+      "material": "Vary the navy face and the gold inner rail independently while protecting all four carved corners."
+    },
+    {
+      "id": "button",
+      "kind": "three",
+      "design": "Wide bright turquoise enamel action button with a vertical gradient, gold trim, ornate filigree and sculpted white pearls only at rounded ends. Keep the middle 65% horizontally uniform.",
+      "uses": {"market": [520, 132], "inventory": [420, 132]},
+      "material": "Swap teal for deep coral and adjust the fine grain while keeping the pearl tips unchanged."
+    },
+    {
+      "id": "slot",
+      "kind": "fixed",
+      "design": "Square inventory slot, empty dark blue center, beveled gold rim and rounded chamfered corners.",
+      "uses": {"market": [186, 186], "inventory": [128, 128]}
+    },
+    {
+      "id": "pearl",
+      "kind": "fixed",
+      "design": "Luminous giant pearl in an open scallop shell.",
+      "uses": {"market": [132, 132], "inventory": [96, 96]}
+    },
+    {
+      "id": "shell",
+      "kind": "fixed",
+      "design": "Rose-pink spiral conch shell.",
+      "uses": {"market": [132, 132], "inventory": [96, 96]}
+    },
+    {
+      "id": "compass",
+      "kind": "fixed",
+      "design": "Nautical golden compass with red and blue needle.",
+      "uses": {"market": [132, 132], "inventory": [96, 96]}
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "source_sha256": "52ef7bc1c47a59ae6481d7d33db6e29141ab046a84b7eb8cecca7c7ea2e1518b",
+  "baseline_sha256": "40b9ecacc5157c61b1c47856426bce847c75382f6d2bb484b7994fdb7dd7e021",
+  "before": {
+    "size": [
+      1741,
+      364
+    ],
+    "rgba8_bytes": 2534896,
+    "occupancy": 0.9123561676692061,
+    "bytes": 852030
+  },
+  "after": {
+    "size": [
+      387,
+      918
+    ],
+    "rgba8_bytes": 1421064,
+    "occupancy": 0.8763771371310511,
+    "bytes": 535215
+  },
+  "parts": {
+    "panel": {
+      "selected": true,
+      "original": [
+        976,
+        340
+      ],
+      "reason": "within-budget",
+      "attempts": [
+        {
+          "size": [
+            358,
+            334
+          ],
+          "worst": {
+            "mean": 0.32723869602485806,
+            "peak": 14,
+            "fraction_over_12": 9.040501446480232e-06
+          }
+        }
+      ],
+      "size": [
+        358,
+        334
+      ]
+    },
+    "button": {
+      "selected": true,
+      "original": [
+        745,
+        141
+      ],
+      "reason": "within-budget",
+      "attempts": [
+        {
+          "size": [
+            358,
+            141
+          ],
+          "worst": {
+            "mean": 0.27468465895568567,
+            "peak": 13,
+            "fraction_over_12": 9.519729639678234e-06
+          }
+        }
+      ],
+      "size": [
+        358,
+        141
+      ]
+    },
+    "slot": {
+      "selected": false,
+      "original": [
+        159,
+        159
+      ],
+      "reason": "unsliced"
+    },
+    "pearl": {
+      "selected": false,
+      "original": [
+        195,
+        204
+      ],
+      "reason": "unsliced"
+    },
+    "shell": {
+      "selected": false,
+      "original": [
+        187,
+        204
+      ],
+      "reason": "unsliced"
+    },
+    "compass": {
+      "selected": false,
+      "original": [
+        184,
+        207
+      ],
+      "reason": "unsliced"
+    }
+  },
+  "limits": {
+    "mean": 1.0,
+    "peak": 72,
+    "fraction_over_12": 0.003
+  },
+  "materials": {
+    "size": [
+      362,
+      519
+    ],
+    "rgba8_bytes": 751512,
+    "png_bytes": 127719
+  },
+  "material_parts": [
+    "panel",
+    "button"
+  ],
+  "replay_equal": true,
+  "comparison_against_keyed_baseline": {
+    "mean_abs_rgba": [
+      0.17638808513374485,
+      0.1764061696244856,
+      0.18037973411779834,
+      0.0
+    ],
+    "max_error": 14,
+    "materials": [
+      "panel",
+      "button"
+    ],
+    "approved": false,
+    "slices_applied": true,
+    "optimized": true,
+    "browser_checked": true,
+    "scenes": [
+      "reference",
+      "detail"
+    ],
+    "parts": 6,
+    "usage": {
+      "panel": [
+        "detail",
+        "reference"
+      ],
+      "compass": [
+        "detail",
+        "reference"
+      ],
+      "pearl": [
+        "detail",
+        "reference"
+      ],
+      "shell": [
+        "detail",
+        "reference"
+      ],
+      "slot": [
+        "detail",
+        "reference"
+      ],
+      "button": [
+        "detail",
+        "reference"
+      ]
+    }
+  },
+  "chrome": true,
+  "probe_count": 6
+}

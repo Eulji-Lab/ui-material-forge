@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "source": "source.png",
+  "sha256": "a12b1374505f2c25b5112eb1a294c794f9266c2ab0fbb5e23eb60a6838651f16",
+  "background": [
+    246,
+    212,
+    219,
+    255
+  ],
+  "tolerance": 4,
+  "parts": {
+    "part-1": {
+      "crop": [
+        137,
+        117,
+        484,
+        209
+      ],
+      "insets": null
+    },
+    "part-2": {
+      "crop": [
+        185,
+        345,
+        385,
+        499
+      ],
+      "insets": [
+        96,
+        90,
+        96,
+        98
+      ]
+    },
+    "part-3": {
+      "crop": [
+        90,
+        864,
+        192,
+        202
+      ],
+      "insets": null
+    },
+    "part-4": {
+      "crop": [
+        283,
+        863,
+        191,
+        203
+      ],
+      "insets": null
+    },
+    "part-5": {
+      "crop": [
+        475,
+        864,
+        191,
+        202
+      ],
+      "insets": null
+    },
+    "part-6": {
+      "crop": [
+        196,
+        1084,
+        364,
+        153
+      ],
+      "insets": [
+        76,
+        0,
+        76,
+        0
+      ]
+    }
+  },
+  "scenes": {
+    "reference": {
+      "size": [
+        756,
+        1344
+      ],
+      "nodes": [
+        {
+          "id": "part-1",
+          "family": "part-1",
+          "rect": [
+            137,
+            117,
+            484,
+            209
+          ],
+          "z": 1
+        },
+        {
+          "id": "part-2",
+          "family": "part-2",
+          "rect": [
+            185,
+            345,
+            385,
+            499
+          ],
+          "z": 2
+        },
+        {
+          "id": "part-3",
+          "family": "part-3",
+          "rect": [
+            90,
+            864,
+            192,
+            202
+          ],
+          "z": 3
+        },
+        {
+          "id": "part-4",
+          "family": "part-4",
+          "rect": [
+            283,
+            863,
+            191,
+            203
+          ],
+          "z": 4
+        },
+        {
+          "id": "part-5",
+          "family": "part-5",
+          "rect": [
+            475,
+            864,
+            191,
+            202
+          ],
+          "z": 5
+        },
+        {
+          "id": "part-6",
+          "family": "part-6",
+          "rect": [
+            196,
+            1084,
+            364,
+            153
+          ],
+          "z": 6
+        }
+      ],
+      "bindings": [],
+      "render": {
+        "part-1": {
+          "soft_edge": true
+        },
+        "part-2": {
+          "soft_edge": true
+        },
+        "part-3": {
+          "soft_edge": true
+        },
+        "part-4": {
+          "soft_edge": true
+        },
+        "part-5": {
+          "soft_edge": true
+        },
+        "part-6": {
+          "soft_edge": true
+        }
+      }
+    },
+    "detail": {
+      "size": [
+        756,
+        1200
+      ],
+      "nodes": [
+        {
+          "id": "part-1",
+          "family": "part-1",
+          "z": 0,
+          "rect": [
+            136,
+            18,
+            484,
+            209
+          ]
+        },
+        {
+          "id": "part-2",
+          "family": "part-2",
+          "z": 1,
+          "rect": [
+            185,
+            234,
+            385,
+            477
+          ]
+        },
+        {
+          "id": "part-3",
+          "family": "part-3",
+          "z": 2,
+          "rect": [
+            92,
+            754,
+            192,
+            202
+          ]
+        },
+        {
+          "id": "part-4",
+          "family": "part-4",
+          "z": 3,
+          "rect": [
+            283,
+            754,
+            191,
+            203
+          ]
+        },
+        {
+          "id": "part-5",
+          "family": "part-5",
+          "z": 4,
+          "rect": [
+            473,
+            754,
+            191,
+            202
+          ]
+        },
+        {
+          "id": "part-6",
+          "family": "part-6",
+          "z": 5,
+          "rect": [
+            135,
+            984,
+            486,
+            153
+          ]
+        }
+      ],
+      "bindings": [
+        {
+          "id": "confirm",
+          "parent": "part-6",
+          "rect": [
+            93,
+            40,
+            300,
+            73
+          ],
+          "semantic": "confirm label",
+          "content_type": "text"
+        }
+      ],
+      "render": {
+        "part-1": {
+          "soft_edge": true
+        },
+        "part-2": {
+          "soft_edge": true
+        },
+        "part-3": {
+          "soft_edge": true
+        },
+        "part-4": {
+          "soft_edge": true
+        },
+        "part-5": {
+          "soft_edge": true
+        },
+        "part-6": {
+          "soft_edge": true
+        }
+      }
+    }
+  }
+}

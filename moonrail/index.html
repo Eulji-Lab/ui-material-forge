@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>달빛 우편열차</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/atlas.js"></script>
+<script defer src="assets/materials.js"></script>
+<script defer src="assets/material_runtime.js"></script>
+<script defer src="game.js"></script>
+<script defer src="ui.js"></script>
+</head>
+<body>
+<main id="stage">
+  <div id="world"></div>
+  <div class="brand" aria-label="달빛 우편열차">
+    <canvas data-art="stars" class="stars"></canvas>
+    <h1><canvas data-art="wing"></canvas>달빛 우편열차<canvas data-art="wing"></canvas></h1>
+    <div class="subtitle">Moonlight Postal Train</div>
+  </div>
+  <nav aria-label="기록">
+    <button data-action="album"><canvas data-art="round"></canvas><canvas data-art="book"></canvas><span>우표첩</span></button>
+    <button data-action="inbox"><canvas data-art="round"></canvas><canvas data-art="mail"></canvas><span>편지함</span></button>
+    <button data-action="theme" aria-label="오로라 테마" title="달빛과 오로라 테마 전환" hidden><canvas data-art="round"></canvas><canvas data-art="wax"></canvas><span>테마</span></button>
+  </nav>
+  <section id="board" aria-live="polite">
+    <canvas class="skin" data-art="board"></canvas>
+    <div id="content"></div>
+  </section>
+</main>
+</body>
+</html>

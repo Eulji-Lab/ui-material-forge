@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at top,#152438,transparent 75%),#080f1b;color:#f5f2ea;margin:0;min-height:100vh;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{max-width:1160px;padding:0 32px 38px;margin:auto}
+nav,footer,h2,label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+a,button{color:#e7ebf0;text-decoration:none}
+nav,footer{font-size:14px;padding:19px 0}
+nav{border-bottom:1px solid #324055}
+a:hover,small,output{color:#ffc479}
+header{margin:40px 0 30px}
+small,output{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.08em}
+h1{font:400 clamp(38px,5vw,70px)/1.18 Georgia,serif;letter-spacing:-.035em;margin:8px 0}
+:lang(ko) h1{font-family:system-ui,sans-serif;font-weight:600}
+p,footer{color:#afbed0;margin:0}
+section{background:#101b2c;border:1px solid #334259;border-radius:18px;overflow:hidden}
+.pair{display:grid;grid-template-columns:1fr 1fr;background:radial-gradient(#26374a 0.8px,transparent 1px) center/16px 16px,#0d1725}
+article{min-width:0;padding:26px}
+article+article{border-left:1px solid #334259}
+h2{justify-content:start;font-size:18px;line-height:1.4;margin:0}
+h2 small{border:1px solid #725837;border-radius:5px;padding:2px 7px}
+article p{font-size:14px;max-width:44ch}
+canvas{display:block;width:100%;height:auto;margin:20px auto;filter:drop-shadow(0 8px 12px #0005)}
+#tools{border-top:1px solid #334259;padding:26px;display:grid;grid-template-columns:1fr 1fr auto auto;gap:4%;align-items:center;font-size:15px}
+label{flex-wrap:wrap;gap:6px}
+input{accent-color:#ffbd69;cursor:pointer}
+input[type=range]{width:100%;margin:0;height:24px}
+.check{justify-content:start;cursor:pointer}
+.check input{margin:0 4px 0 0;width:17px;height:17px}
+button{border:1px solid #53627a;border-radius:8px;cursor:pointer;background:#1c2a3e;padding:8px 18px;font:inherit}
+button:hover{border-color:#ffbd69}
+@media(max-width:860px){
+#tools{grid-template-columns:1fr 1fr;gap:15px 24px}
+article{padding:16px}
+}
+@media(max-width:680px){
+main{padding:0 14px 20px}
+header{margin:22px 0}
+header p{font-size:14px}
+.pair{grid-template-columns:1fr}
+article+article{border-left:0;border-top:1px solid #334259}
+article p{font-size:13px;max-width:none}
+canvas{margin:6px auto;max-width:380px}
+#tools{padding:14px;font-size:13px;gap:12px}
+output{font-size:12px;letter-spacing:0}
+footer{font-size:12px;flex-wrap:wrap}
+}

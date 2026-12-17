@@ -1,0 +1,231 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>UI Material Forge · Local WebGL trial</title>
+<style>body{margin:0;background:#302f30}canvas{display:block;width:100%}</style>
+<canvas width="1672" height="941"></canvas>
+<script>
+const canvas=document.querySelector('canvas');
+const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,preserveDrawingBuffer:true});
+if(!gl) throw Error('WebGL2 unavailable');
+const timer=gl.getExtension('EXT_disjoint_timer_query_webgl2');
+const info=gl.getExtension('WEBGL_debug_renderer_info');
+const renderer=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
+const prog=gl.createProgram();
+function shader(type,src){
+  const s=gl.createShader(type);
+  gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+src);
+  gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(prog,s);
+}
+shader(gl.VERTEX_SHADER,`
+layout(location=0) in vec4 dst;
+layout(location=1) in vec4 src;
+layout(location=2) in vec4 panel;
+layout(location=3) in vec4 base;
+layout(location=4) in vec4 center;
+layout(location=5) in vec4 loss;
+layout(location=6) in vec4 effect;
+layout(location=7) in vec4 original;
+layout(location=8) in vec4 split;
+layout(location=9) in vec4 packedBox;
+layout(location=10) in vec2 offset;
+flat out vec4 crop;
+flat out vec2 shift;
+uniform vec2 size;
+out vec2 uv;
+flat out vec4 bounds, box, rgb, shade, falloff;
+flat out vec4 fx, donor, caps;
+void main(){
+  crop=packedBox;shift=offset;
+  vec2 t=vec2(gl_VertexID&1,gl_VertexID>>1);
+  vec2 p=dst.xy+dst.zw*t;
+  gl_Position=vec4(p/size*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
+  uv=src.xy+src.zw*t;
+  bounds=vec4(src.xy+.5,src.xy+src.zw-.5);
+  box=panel;rgb=base;shade=center;falloff=loss;
+  fx=effect;donor=original;caps=split;
+}`);
+shader(gl.FRAGMENT_SHADER,`
+uniform sampler2D atlas;
+uniform vec2 size;
+in vec2 uv;
+flat in vec4 bounds, box, rgb, shade, falloff;
+flat in vec4 fx, donor, caps;
+flat in vec4 crop;
+flat in vec2 shift;
+out vec4 color;
+vec4 readAtlas(vec2 texel){
+  if(crop.z>0.){
+    if(any(lessThan(texel,crop.xy-.5))||any(greaterThan(texel,crop.zw+.5)))return vec4(0.);
+    // Match the measured Chrome/D3D11 linear sampler before shifting to NPOT.
+    // Half steps round up here. The optimizer checks every frame on the target.
+    texel=floor(texel*256.+.5)/256.+shift;
+  }
+  return texture(atlas,texel/vec2(textureSize(atlas,0)));
+}
+vec4 sampleAt(vec2 p) {
+  return readAtlas(donor.xy+p);
+}
+float shadowAt(vec2 p){
+  if(any(lessThan(p,vec2(0)))||any(greaterThanEqual(p,box.zw)))return 0.;
+  float left=caps.x, right=caps.y, dx=caps.z, ex=caps.w;
+  float u=p.x<dx ? p.x*left/max(dx,.001) :
+    p.x>box.z-ex ? donor.z-(box.z-p.x)*right/max(ex,.001) :
+    left+(p.x-dx)*(donor.z-left-right)/(box.z-dx-ex);
+  return sampleAt(vec2(u,p.y*donor.w/box.w)).a;
+}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)-box.xy;
+  if(fx.x>0.){
+    p.y-=fx.y;
+    float a=0.;
+    for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){
+      vec2 d=vec2(i,j);
+      a+=shadowAt(p+d*fx.x)*exp(-dot(d,d)*.5);
+    }
+    color=vec4(38./255.,18./255.,6./255.,1.)*a*(fx.z/255.)/6.168924;
+    return;
+  }
+  color=readAtlas(clamp(uv,bounds.xy,bounds.zw));
+  vec2 corner=vec2(min(p.x,box.z-p.x),p.y);
+  if(fx.w>0. && all(lessThan(corner,vec2(fx.w)))){
+    vec2 d=vec2(fx.w+.5)-corner;
+    float edge=max(fx.w-length(d),0.)+.5;
+    float side=p.x<box.z*.5?edge:donor.z-edge;
+    color=mix(sampleAt(vec2(floor(donor.z*.5)+.5,edge)),
+              sampleAt(vec2(side,floor(donor.w*.5)+.5)),d.x*d.x/dot(d,d));
+  }
+  if(falloff.w>0. && all(lessThan(abs(color.rgb*255.-rgb.rgb),vec3(.5)))){
+    vec2 edge=min(p,box.zw-p)-.5;
+    float v=clamp(1.-(min(edge.x,edge.y)-shade.w)/falloff.w,0.,1.);
+    color.rgb=(shade.rgb-v*v*falloff.rgb)/255.;
+  }
+}`);
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+gl.uniform2f(gl.getUniformLocation(prog,'size'),canvas.width,canvas.height);
+gl.enable(gl.BLEND);
+gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+const scenes=Object.create(null);
+function spans(s,d,a,b,k){
+  if(!a&&!b) return [[0,s,0,d]];
+  const u=Math.round(a*k),v=d-Math.round(b*k);
+  if(u>=v||a+b>=s) throw Error('bad insets');
+  return [[0,a,0,u],[a,s-a-b,u,v-u],[s-b,b,v,d-v]].filter(q=>q[1]&&q[3]);
+}
+function build(scene,regions,tex,packed){
+  const vertices=[];
+  for(const node of [...scene.nodes].sort((a,b)=>a.z-b.z)){
+    const name=node.family, style=scene.render?.[name]||{}, part=scene.parts[name];
+    const [u,v,sw,sh]=regions[name], [x,y,w,height]=node.rect;
+    let mapping=[0,0,0,0,0,0];
+    if(packed){
+      const [key,left,top]=packed.trim[name];
+      const [ax,ay,aw,ah]=packed.storage[key];
+      mapping=[u+left,v+top,u+left+aw,v+top+ah,ax-u-left,ay-v-top];
+    }
+    const h=height+(style.bottom_extension||0);
+    const [l,t,r,b]=part.insets||[0,0,0,0];
+    let xs=spans(sw,w,l,r,t||b?1:h/sh),ys=spans(sh,h,t,b,l||r?1:w/sw);
+    if(style.protect_center){
+      const c=style.protect_center, s=Math.floor((sw-c)/2);
+      const d=Math.floor((w-Math.round(c*h/sh))/2);
+      xs=[[0,s,0,d],[s,c,d,w-2*d],[s+c,sw-s-c,w-d,d]];
+    }
+    const p=part.lighting;
+    const light=p?[...p.base,0,...p.center,p.margin,...p.loss,p.radius]:Array(12).fill(0);
+    if(style.shadow){
+      const [blur,drop,opacity]=style.shadow, pad=blur*3;
+      const caps=xs.length===3?[xs[0][1],xs[2][1],xs[0][3],xs[2][3]]:[0,0,0,0];
+      vertices.push(x-pad,y+drop-pad,w+2*pad,h+2*pad,u,v,sw,sh,x,y,w,h,...light,
+                    blur,drop,opacity,0,u,v,sw,sh,...caps,...mapping);
+    }
+    for(const [i,iw,dx,dw] of xs)for(const [j,jh,dy,dh] of ys)
+      vertices.push(x+dx,y+dy,dw,dh,u+i,v+j,iw,jh,x,y,w,h,...light,
+                    0,0,0,style.top_radius||0,u,v,sw,sh,0,0,0,0,...mapping);
+  }
+  const vao=gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+  for(let i=0;i<11;i++){
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i,i===10?2:4,gl.FLOAT,false,168,i*16);
+    gl.vertexAttribDivisor(i,1);
+  }
+  return {tex,vao,count:vertices.length/42,size:scene.size};
+}
+async function load(name){
+  const path='/'+name+'/trial.';
+  const img=new Image();
+  img.src=path+'png';
+  const [data]=await Promise.all([fetch(path+'json').then(r=>r.json()),img.decode()]);
+  const tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+  for(const [key,scene] of Object.entries(data.scenes)) scenes[key]=build(scene,data.regions,tex,data.storage?data:null);
+  return img.width*img.height*4;
+}
+const pending=[], frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+function draw(key,measure=false){
+  const {vao,tex,count,size:[w,h]}=scenes[key];
+  if(canvas.width!==w||canvas.height!==h){
+    canvas.width=w;
+    canvas.height=h;
+    if(gl.drawingBufferWidth!==w||gl.drawingBufferHeight!==h) throw Error('unsupported canvas size');
+    gl.viewport(0,0,w,h);
+    gl.uniform2f(gl.getUniformLocation(prog,'size'),w,h);
+  }
+  const q=measure&&timer?gl.createQuery():null;
+  if(q) gl.beginQuery(timer.TIME_ELAPSED_EXT,q);
+  const start=performance.now();
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.bindVertexArray(vao);
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,count);
+  const cpu=performance.now()-start;
+  if(q){gl.endQuery(timer.TIME_ELAPSED_EXT);pending.push(q)}
+  return cpu;
+}
+async function bench(mode){
+  const order=['shop','inventory','enhance'];
+  const result={mode,renderer,timer_supported:!!timer,cpu_ms:[],frame_ms:[],gpu_ms:[],rgba8_bytes:0,first_ms:{}};
+  for(let i=0;i<3;i++){
+    const start=performance.now();
+    if(i===0||mode!=='shared') result.rgba8_bytes+=await load(mode==='shared'?mode:'single-'+i);
+    await frame();draw(order[i]);await frame();
+    result.first_ms[order[i]]=performance.now()-start;
+  }
+  result.quads=Object.fromEntries(order.map(k=>[k,scenes[k].count]));
+  for(let i=0;i<12;i++){await frame();draw(order[i%3])}
+  if(timer)gl.getParameter(timer.GPU_DISJOINT_EXT);
+  let stamp=await frame();
+  for(let i=0;i<90;i++){
+    result.cpu_ms.push(draw(order[i%3],true));
+    const next=await frame();
+    result.frame_ms.push(next-stamp);
+    stamp=next;
+  }
+  for(let i=0;i<30&&pending.length;i++){
+    await frame();
+    while(pending.length&&gl.getQueryParameter(pending[0],gl.QUERY_RESULT_AVAILABLE)){
+      const q=pending.shift();
+      result.gpu_ms.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6);
+      gl.deleteQuery(q);
+    }
+  }
+  result.disjoint=timer?gl.getParameter(timer.GPU_DISJOINT_EXT):null;
+  if(result.disjoint||result.gpu_ms.length!==90||result.gpu_ms.some(x=>x<=0))result.gpu_ms=[];
+  if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR)throw Error('WebGL error');
+  return result;
+}
+function capture(key){
+  draw(key);
+  return canvas.toDataURL().split(',')[1];
+}
+</script>

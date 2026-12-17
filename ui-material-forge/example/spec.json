@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "source": "source.png",
+  "sha256": "bec0fadcda41eb048dc3f496a6afcd8520721d28f5b5f877bc2c4c519f063549",
+  "background": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "parts": {
+    "test": {
+      "file": "source.png",
+      "sha256": "bec0fadcda41eb048dc3f496a6afcd8520721d28f5b5f877bc2c4c519f063549",
+      "compact": false,
+      "insets": [
+        32,
+        0,
+        32,
+        0
+      ]
+    }
+  },
+  "scenes": {
+    "reference": {
+      "size": [
+        256,
+        160
+      ],
+      "nodes": [
+        {
+          "id": "a",
+          "family": "test",
+          "z": 1,
+          "rect": [
+            0,
+            0,
+            256,
+            160
+          ]
+        }
+      ]
+    }
+  }
+}

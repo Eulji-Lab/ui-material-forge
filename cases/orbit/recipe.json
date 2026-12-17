@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "source": "source.png",
+  "sha256": "4ac58ae3680ddefa992059238a351445761405b70a6acbd43a328684303e68c2",
+  "background": [
+    7,
+    15,
+    25,
+    255
+  ],
+  "tolerance": 12,
+  "parts": {
+    "part-1": {
+      "crop": [
+        72,
+        38,
+        1200,
+        104
+      ],
+      "insets": null
+    },
+    "part-2": {
+      "crop": [
+        73,
+        178,
+        719,
+        401
+      ],
+      "insets": [
+        172,
+        75,
+        95,
+        78
+      ]
+    },
+    "part-3": {
+      "crop": [
+        818,
+        179,
+        453,
+        123
+      ],
+      "insets": null
+    },
+    "part-4": {
+      "crop": [
+        817,
+        317,
+        454,
+        123
+      ],
+      "insets": null
+    },
+    "part-5": {
+      "crop": [
+        817,
+        455,
+        454,
+        124
+      ],
+      "insets": null
+    },
+    "part-6": {
+      "crop": [
+        497,
+        616,
+        349,
+        108
+      ],
+      "insets": [
+        95,
+        0,
+        95,
+        0
+      ]
+    }
+  },
+  "scenes": {
+    "reference": {
+      "size": [
+        1344,
+        756
+      ],
+      "nodes": [
+        {
+          "id": "part-1",
+          "family": "part-1",
+          "rect": [
+            72,
+            38,
+            1200,
+            104
+          ],
+          "z": 1
+        },
+        {
+          "id": "part-2",
+          "family": "part-2",
+          "rect": [
+            73,
+            178,
+            719,
+            401
+          ],
+          "z": 2
+        },
+        {
+          "id": "part-3",
+          "family": "part-3",
+          "rect": [
+            818,
+            179,
+            453,
+            123
+          ],
+          "z": 3
+        },
+        {
+          "id": "part-4",
+          "family": "part-4",
+          "rect": [
+            817,
+            317,
+            454,
+            123
+          ],
+          "z": 4
+        },
+        {
+          "id": "part-5",
+          "family": "part-5",
+          "rect": [
+            817,
+            455,
+            454,
+            124
+          ],
+          "z": 5
+        },
+        {
+          "id": "part-6",
+          "family": "part-6",
+          "rect": [
+            497,
+            616,
+            349,
+            108
+          ],
+          "z": 6
+        }
+      ],
+      "bindings": []
+    },
+    "detail": {
+      "size": [
+        1344,
+        880
+      ],
+      "nodes": [
+        {
+          "id": "part-1",
+          "family": "part-1",
+          "z": 0,
+          "rect": [
+            72,
+            35,
+            1200,
+            104
+          ]
+        },
+        {
+          "id": "part-2",
+          "family": "part-2",
+          "z": 1,
+          "rect": [
+            74,
+            171,
+            1196,
+            364
+          ]
+        },
+        {
+          "id": "part-3",
+          "family": "part-3",
+          "z": 2,
+          "rect": [
+            74,
+            560,
+            380,
+            123
+          ]
+        },
+        {
+          "id": "part-4",
+          "family": "part-4",
+          "z": 3,
+          "rect": [
+            482,
+            560,
+            380,
+            123
+          ]
+        },
+        {
+          "id": "part-5",
+          "family": "part-5",
+          "z": 4,
+          "rect": [
+            890,
+            560,
+            380,
+            123
+          ]
+        },
+        {
+          "id": "part-6",
+          "family": "part-6",
+          "z": 5,
+          "rect": [
+            422,
+            725,
+            500,
+            108
+          ]
+        }
+      ],
+      "bindings": [
+        {
+          "id": "confirm",
+          "parent": "part-6",
+          "rect": [
+            110,
+            30,
+            280,
+            48
+          ],
+          "semantic": "confirm label",
+          "content_type": "text"
+        }
+      ]
+    }
+  }
+}

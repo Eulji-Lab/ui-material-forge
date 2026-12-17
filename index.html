@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>UI Material Forge · Eulji Lab</title>
+<link rel="stylesheet" href="style.css">
+<header id="bench"><div>
+<a class="brand" href="#bench"><svg width="34" height="34" viewBox="0 0 32 32" fill="#ffcb79"><path d="M1 9 16 1 31 9 16 17Z"/><path d="m1 16 4-2 11 6 11-6 4 2-15 8Z" opacity=".8"/><path d="m1 23 4-2 11 6 11-6 4 2-15 8Z" opacity=".55"/></svg>Eulji Lab</a>
+<nav><a href="#bench" data-ko="작업대">Workbench</a><a href="#atlas" data-ko="아틀라스">Atlas</a><a href="#examples" data-ko="사례">Examples</a><a href="curve/" id="curve" data-ko="곡선 실험 ↗">Curve lab ↗</a></nav>
+<a id="lang" href="?lang=ko">한국어</a><a class="github" href="https://github.com/Eulji-Lab/ui-material-forge">GitHub ↗</a>
+</div></header>
+<main>
+<div class="heading"><h1>UI Material Forge</h1><b>BETA</b><a class="get" href="ui-material-forge.zip" download data-ko="↓ 스킬 다운로드">↓ Download skill</a></div>
+<div class="editor">
+<article>
+<div class="scene">
+<div class="toolbar"><span><i></i><span data-ko="실시간 미리보기">Live preview</span></span><button id="guide" aria-pressed="false" data-ko="분할선">Guides</button><button id="bg" aria-pressed="false" aria-label="Toggle background" title="Background"><span class="grid"></span></button></div>
+<div class="space"><div id="object"><canvas id="art"></canvas><div id="lines"></div><button id="drag" aria-label="Resize width">↔</button></div></div>
+<div class="meta"><span>✦ &nbsp; <span data-ko="달빛 우편열차">Moonrail Express</span></span><output id="dimensions"></output></div>
+</div>
+<div class="tray" id="tray"></div>
+</article>
+<aside>
+<div class="row"><h2 id="title"></h2><button id="reset" data-ko="↺ 초기화">↺ Reset</button></div>
+<div id="controls">
+<label><span data-ko="너비">Width</span><output id="wo"></output><input id="width" type="range" min="180" max="740"></label>
+<label><span data-ko="높이">Height</span><output id="ho"></output><input id="height" type="range" min="70" max="200"></label>
+<label id="caption"><span data-ko="문구">Label</span><input type="text" maxlength="36" id="label"></label>
+<section id="material">
+<div class="row"><strong data-ko="표면 색상">Surface</strong><small id="color"></small></div>
+<div id="swatches"></div>
+<strong data-ko="질감">Texture</strong><div id="textures"></div>
+<label><span data-ko="질감 강도">Intensity</span><output id="io"></output><input id="intensity" type="range" min="0" max="100"></label>
+</section>
+</div>
+<p id="info" hidden></p><button id="save" data-ko="↓  PNG 내보내기">↓ &nbsp; Export PNG</button>
+</aside>
+</div>
+<section id="atlas">
+<div class="heading"><h2 data-ko="스프라이트 아틀라스">Sprite atlas</h2><a class="get" href="moonrail/assets/atlas.png" download data-ko="↓ 원본 PNG">↓ Atlas PNG</a></div>
+<p data-ko="2,901 × 564 px · 18개 부품 중 하나를 선택해 작업대에서 확인하세요.">2,901 × 564 px · Select any of the 18 sprites to inspect it on the workbench.</p>
+<div class="scroll"><div id="map" class="grid"><img src="moonrail/assets/atlas.png" alt="Moonrail atlas"></div></div>
+</section>
+<section id="examples">
+<h2 data-ko="하나의 키트로 만든 두 화면">One kit, two screens</h2>
+<div id="tabs"></div><p id="about"></p><div id="gallery"></div>
+</section>
+<footer>Eulji Lab &nbsp; / &nbsp; UI Material Forge &nbsp; · &nbsp; MIT<a href="#bench" data-ko="작업대로 ↑">Back to workbench ↑</a></footer>
+</main>
+<script src="moonrail/assets/atlas.js"></script>
+<script src="moonrail/assets/materials.js"></script>
+<script src="moonrail/assets/material_runtime.js"></script>
+<script src="app.js"></script>
+</html>
+

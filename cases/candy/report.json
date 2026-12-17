@@ -1,0 +1,59 @@
+{
+  "images": {
+    "atlas.png": {
+      "size": [
+        579,
+        839
+      ],
+      "png_bytes": 607017
+    },
+    "detail.png": {
+      "size": [
+        756,
+        1200
+      ],
+      "png_bytes": 640449
+    },
+    "reference.png": {
+      "size": [
+        756,
+        1344
+      ],
+      "png_bytes": 653296
+    },
+    "source.png": {
+      "size": [
+        756,
+        1344
+      ],
+      "png_bytes": 1220254
+    }
+  },
+  "parts": 6,
+  "original": {
+    "size": [
+      1024,
+      1024
+    ],
+    "rgba8_bytes": 4194304,
+    "occupancy": 0.4435558319091797,
+    "bytes": 655704
+  },
+  "result": {
+    "size": [
+      579,
+      839
+    ],
+    "rgba8_bytes": 1943124,
+    "occupancy": 0.8835689333259226,
+    "bytes": 611393
+  },
+  "mean_abs_rgba": [
+    0.4198337899974805,
+    0.6274614591206853,
+    0.47775730662635424,
+    0.0
+  ],
+  "max_error": 4,
+  "replay_equal": true
+}

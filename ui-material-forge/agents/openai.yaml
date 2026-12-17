@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Material Forge"
+  short_description: "게임 UI 시안을 재사용 부품과 최적화된 아틀라스로 조립하고 검증합니다"
+  default_prompt: "$ui-material-forge 를 사용해 게임 UI 시안을 분석하고 여러 화면에 재사용할 부품으로 조립해 주세요."

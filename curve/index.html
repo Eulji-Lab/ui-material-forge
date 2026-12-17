@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rim tracing · UI Material Forge</title>
+<link rel="icon" href="source.png"><link rel="stylesheet" href="style.css">
+<main>
+<nav><a id="back" href="../">← UI Material Forge</a><a id="language" href="?lang=ko" lang="ko">한국어</a></nav>
+<header>
+<small>FORGE &nbsp; / &nbsp; WEBGL 2</small>
+<h1 data-ko="곡선을 따라가는 빛">Light along a curve</h1>
+<p data-ko="진행률을 5~16% 사이에서 움직여 보세요. 같은 테두리의 오목한 부분에서 빛이 어떻게 달라질까요?">Drag progress from 5% to 16%. Watch how the light travels through the two notches on the same rim.</p>
+</header>
+<section>
+<div class="pair">
+<article>
+<h2><small>A</small><span data-ko="사각형 투영">Box projection</span></h2>
+<canvas id="box" role="img" aria-label="Box projection" data-aria="사각형 투영"></canvas>
+<p data-ko="중심에서 바깥 사각형까지 선을 그어 진행 지점을 정합니다.">A ray from the center locates each rim pixel on the bounding box.</p>
+</article>
+<article>
+<h2><small>B</small><span data-ko="곡선 추적">Curve tracing</span></h2>
+<canvas id="curve" role="img" aria-label="Curve tracing" data-aria="곡선 추적"></canvas>
+<p data-ko="크기가 변할 때마다 실제 윤곽을 따라 길이를 더해 진행 지점을 정합니다.">After each resize, the shader uses distance along the reshaped outline.</p>
+</article>
+</div>
+<div id="tools">
+<label><span data-ko="진행률">Progress</span><output for="progress"></output><input type="range" id="progress" min="0" max="100" value="11" step=".5"></label>
+<label><span data-ko="너비">Width</span><output for="width"></output><input type="range" id="width" min="196" max="448" value="352"></label>
+<label class="check"><input type="checkbox" id="guides" checked><span data-ko="경로 표시">Show paths</span></label>
+<button type="button" data-ko="초기화">Reset</button>
+</div>
+</section>
+<footer><span id="info"></span><a id="atlas" download="curve-atlas.png" data-ko="아틀라스 저장 ↓">Download atlas ↓</a><a href="source.png" data-ko="원본 PNG 보기 ↗">View source PNG ↗</a></footer>
+<p hidden role="alert" data-ko="실시간 비교를 불러올 수 없습니다. WebGL 2를 지원하는 브라우저에서 다시 시도하세요.">Live comparison unavailable. Try a browser with WebGL 2 enabled.</p>
+</main>
+<script src="materials.js"></script>
+<script src="material_runtime.js"></script>
+<script src="demo.js"></script>
+</html>
+
+
